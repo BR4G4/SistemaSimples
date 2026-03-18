@@ -29,3 +29,12 @@ Sistema criado como um desafio criado com o Gemini. Sistema para gerenciamento d
 
 ## 🧠 Aprendizados
 Nesse programa aprendi novos tecnicas como o `Optional`, e resolvi duvidas que eu tinha como nas `Exception` e nas classe como `view` - como eu consigo rodar o programa sem ficar programando na class `App.java` -, meu foco é crescer como um programador e aprender novas técnicas de programação.
+
+## 🗺️ Roadmap / Próximos Passos
+Aqui estão as funcionalidades que pretendo implementar para evoluir o sistema:
+
+- [ ] **Abstração por Interfaces:** Implementar interfaces nos Repositories para facilitar a troca de fontes de dados.
+- [ ] **Persistência em Banco de Dados:** Migrar do armazenamento em memória (ArrayList) para um banco de dados real (H2 ou MySQL).
+- [ ] **Soft Delete (Exclusão Lógica):** Em vez de apagar o produto, adicionar um status `ativo/inativo` para que o item possa ser recuperado.
+- [ ] **Integração com Spring Boot:** Transformar este CLI em uma API REST completa.
+- [ ] **Histórico de Logs:** Registrar todas as ações realizadas no sistema para auditoria.

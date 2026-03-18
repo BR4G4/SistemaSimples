@@ -1,21 +1,25 @@
 package controller;
 
-import repository.ProdutoRepository;
+import repository.IProdutoRepository;
+import repository.ProdutoRepositoryArrayList;
 import model.Produto;
 
 public class ProdutoController {
- 
-    private ProdutoRepository repo = new ProdutoRepository();
+    private IProdutoRepository repo;
+    
+    public ProdutoController(){
+        this.repo = new ProdutoRepositoryArrayList();
+    }
 
     //Método de salvar o novo produto
-    public void salvarProduto(String nome, double preco) {
-        Produto produto = new Produto(nome, preco);
+    public void salvarProduto(String nome, double preco, boolean status) {
+        Produto produto = new Produto(nome, preco, true);
         repo.salvar(produto);
     }
 
     //Método de deletar o produto
-    public boolean deletarProduto(String nome) {
-        return repo.deletar(nome);
+    public boolean desativarProduto(String nome) {
+        return repo.desativarProduto(nome);
     }
 
     //Método que retorna a lista de produto

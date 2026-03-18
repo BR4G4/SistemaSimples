@@ -21,6 +21,7 @@ public class MenuView {
 
             if(resposta == 5){
                 System.out.println("Encerrando...");
+                break;
             }
 
             sc.nextLine();
@@ -28,12 +29,11 @@ public class MenuView {
             processarEscolha(resposta);
 
             esperar();
-
+            
         }
     }
 
     public void mostrarMenu(){   
-        controller.salvarProduto("Arroz", 10);
             System.out.println("O que você deseja fazer?");
             System.out.println("1 - Listar todos os produtos");
             System.out.println("2 - Buscar pelo nome");
@@ -45,13 +45,13 @@ public class MenuView {
     public int lerOpcaoUsuario(){
         //Protetor caso o usuário digite algo errado
         try{
-        System.out.println("Escolha uma opção: ");    
+        System.out.println("Escolha uma opção: "); 
+        return sc.nextInt();   
         }catch(InputMismatchException e){
             System.out.println("Por favor digitar só número de 1-5.");
             sc.nextLine();
             return lerOpcaoUsuario();
         }
-        return sc.nextInt();
     }
 
     public void processarEscolha(int resposta){
@@ -66,13 +66,12 @@ public class MenuView {
             System.out.println("Preço: ");
             double preco = sc.nextDouble();
             sc.nextLine();
-            controller.salvarProduto(nome, preco);
+            controller.salvarProduto(nome, preco, true);
         } else if(resposta == 4) {
             System.out.println("Qual é o nome do produto?");
             String nome = sc.nextLine();
-            controller.deletarProduto(nome);
-        } else if(resposta == 5){
-        } else {
+            controller.desativarProduto(nome);
+        }else {
             System.out.println("Opção inválida!");
         }
     } 
