@@ -18,7 +18,7 @@ public class ProdutoRepositoryArrayList implements IProdutoRepository {
     //Retorna a lista de produtos
     public List<Produto> buscarTodos(){
         return listadeProdutos.stream().filter(p -> p.isStatus()).toList();
-    // }
+    }
 
     @Override
     //Buscar pelo nome
