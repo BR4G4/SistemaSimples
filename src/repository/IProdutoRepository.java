@@ -19,4 +19,8 @@ public interface IProdutoRepository {
     //Desativar produto
     public boolean desativarProduto(String nome);
 
+    public void modificarPreco(String nome, double novoPreco);
+
+    public void modificarQuantidade(String nome, int novaQuantidade);
+
 }

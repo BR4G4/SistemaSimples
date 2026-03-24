@@ -19,7 +19,7 @@ public class MenuView {
             // Chama o leitor e Guarda o que ele retornou
             int resposta = lerOpcaoUsuario();
 
-            if(resposta == 5){
+            if(resposta == 7){
                 System.out.println("Encerrando...");
                 break;
             }
@@ -39,7 +39,9 @@ public class MenuView {
             System.out.println("2 - Buscar pelo nome");
             System.out.println("3 - Cadastrar novo produto");
             System.out.println("4 - Deletar um produto");
-            System.out.println("5 - Sair");     
+            System.out.println("5 - Modificar preço");
+            System.out.println("6 - Modificar  quantidade");
+            System.out.println("7 - Sair");     
     }
 
     public int lerOpcaoUsuario(){
@@ -48,7 +50,7 @@ public class MenuView {
         System.out.println("Escolha uma opção: "); 
         return sc.nextInt();   
         }catch(InputMismatchException e){
-            System.out.println("Por favor digitar só número de 1-5.");
+            System.out.println("Por favor digitar só número de 1-7.");
             sc.nextLine();
             return lerOpcaoUsuario();
         }
@@ -65,13 +67,27 @@ public class MenuView {
             String nome = sc.nextLine();
             System.out.println("Preço: ");
             double preco = sc.nextDouble();
-            sc.nextLine();
-            controller.salvarProduto(nome, preco, true);
+            System.out.println("Qual é a quantidade inicial: ");
+            int quantidade = sc.nextInt();
+            controller.salvarProduto(nome, preco, true, quantidade);
         } else if(resposta == 4) {
             System.out.println("Qual é o nome do produto?");
             String nome = sc.nextLine();
             controller.desativarProduto(nome);
-        }else {
+        }else if(resposta == 5){
+            System.out.println("Nome do produto que deseja alterar o preço: ");
+            String nome = sc.nextLine();
+            System.out.println("Qual será o novo preço?");
+            double novoPreco = sc.nextDouble();
+            controller.modificarPreco(nome, novoPreco);
+        }else if(resposta == 6){
+            System.out.println("Nome do prodiuto que deseja alterar a quantidade: ");
+            String nome = sc.nextLine();
+            System.out.println("Qual será a nova quantidade: ");
+            int novaQuantidade = sc.nextInt();
+            controller.modificarQuantidade(nome, novaQuantidade);
+        }
+        else {
             System.out.println("Opção inválida!");
         }
     } 

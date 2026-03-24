@@ -41,4 +41,14 @@ public class ProdutoRepositoryArrayList implements IProdutoRepository {
         return false;
     }
 
+    @Override
+    public void modificarPreco(String nome, double novoPreco){
+        buscarProduto(nome).ifPresent(p -> p.setPreco(novoPreco));      
+    }
+
+    @Override
+    public void modificarQuantidade(String nome, int novaQuantidade){
+        buscarProduto(nome).ifPresent(p ->p.setQuantidade(novaQuantidade));
+    }
+
 }

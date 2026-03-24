@@ -12,8 +12,8 @@ public class ProdutoController {
     }
 
     //Método de salvar o novo produto
-    public void salvarProduto(String nome, double preco, boolean status) {
-        Produto produto = new Produto(nome, preco, true);
+    public void salvarProduto(String nome, double preco, boolean status, int quantidade) {
+        Produto produto = new Produto(nome, preco, true, quantidade);
         repo.salvar(produto);
     }
 
@@ -27,13 +27,22 @@ public class ProdutoController {
         if(repo.buscarTodos().isEmpty()){
             System.out.println("A lista está vazia");
         }else{
-            repo.buscarTodos().forEach(p -> System.out.println(p.getNome() + " - " + p.getPreco()));
+            repo.buscarTodos().forEach(p -> System.out.println("Nome: " + p.getNome() + ", preço: " + p.getPreco() + ", quantidade: " + p.getQuantidade()));
         }
     }
 
     //Método de pesquisa por nome
     public void buscarNome(String nome){
-        repo.buscarProduto(nome).ifPresentOrElse(p -> System.out.println("Encontrado: " +p.getNome() + ", o seu preço é: " + p.getPreco()), () -> System.out.println("Produto inexistente"));
+        repo.buscarProduto(nome).ifPresentOrElse(p -> System.out.println("Nome: " +p.getNome() + ", preço: " + p.getPreco() + ", quantidade: " + p.getQuantidade()), () -> System.out.println("Produto inexistente"));
+    }
+
+    //Método de alteração de preco
+    public void modificarPreco(String nome, double novoPreco){
+        repo.buscarProduto(nome).ifPresentOrElse(p ->{p.setPreco(novoPreco); System.out.println("Preco atualizado com sucesso!");}, () -> System.out.println("Ocorreu um erro!"));
+    }
+
+    public void modificarQuantidade(String nome, int novaQuantidade){
+        repo.buscarProduto(nome).ifPresentOrElse(p -> {p.setQuantidade(novaQuantidade); System.out.println("Quantidade atualizada com sucesso!");}, () -> System.out.println("Ocorreu um erro!"));
     }
 }
 

@@ -15,6 +15,7 @@ Sistema criado como um desafio criado com o Gemini. Sistema para gerenciamento d
 - **Buscar:** Localiza produtos pelo nome (Case Insensitive).
 - **Cadastrar:** Adiciona novos produtos com validação de dados.
 - **Deletar:** Remove produtos existentes da lista.
+- **Modificar o preço/quantidade** Modifica o preço ou quantidade no produto existente.
 
 ## 📁 Estrutura do projeto
 - `model`: Representação do objeto Produto.
